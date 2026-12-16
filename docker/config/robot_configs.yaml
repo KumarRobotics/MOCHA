@@ -1,0 +1,28 @@
+# Three emulated robots for docker/run_multirobot_demo.sh. Each robot runs in
+# its own container; "IP-address" is the container hostname on the private
+# Docker network. ground1 and aerial1 only talk to the base station, so data
+# between them has to be relayed by it (multi-hop).
+basestation:
+  node-type: "base_station"
+  IP-address: "basestation"
+  using-radio: "brick-1"
+  base-port: "1234"
+  clients:
+    - "ground1"
+    - "aerial1"
+
+ground1:
+  node-type: "ground_robot"
+  IP-address: "ground1"
+  using-radio: "blue-1"
+  base-port: "2234"
+  clients:
+    - "basestation"
+
+aerial1:
+  node-type: "aerial_robot"
+  IP-address: "aerial1"
+  using-radio: "blue-2"
+  base-port: "3234"
+  clients:
+    - "basestation"

@@ -1,0 +1,16 @@
+# Radio entries referenced by docker/config/robot_configs.yaml. The radios are
+# not used in the emulation (RSSI is published by docker/mocha_demo_agent.py).
+brick-1:
+        SN: "emulated-0"
+        MAC-address: ["02:00:00:00:00:01"]
+        computed-IP-address: "basestation"
+
+blue-1:
+        SN: "emulated-1"
+        MAC-address: ["02:00:00:00:00:02"]
+        computed-IP-address: "ground1"
+
+blue-2:
+        SN: "emulated-2"
+        MAC-address: ["02:00:00:00:00:03"]
+        computed-IP-address: "aerial1"
